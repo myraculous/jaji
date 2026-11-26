@@ -306,16 +306,21 @@ function adPage(id){
  <div class="head" style="margin-top:26px"><h2>More in ${esc(a.s)}</h2></div>
  <div class="grid">${more.map(card).join("")}</div>`;
  const show=$("show"), preview=$("contact-preview"), status=$("contact-status");
+ let feedbackSequence=0;
  show.onclick=()=>{
+  feedbackSequence++;
   preview.hidden=!preview.hidden;
   show.setAttribute("aria-expanded",String(!preview.hidden));
   show.textContent=preview.hidden?"Show contact":"Hide contact";
   status.textContent="";
  };
- $("call").onclick=()=>{status.textContent="Simulation only. No call was placed.";};
+ $("call").onclick=()=>{feedbackSequence++;status.textContent="Simulation only. No call was placed.";};
  $("copy").onclick=async()=>{
-  try{await navigator.clipboard.writeText(demoId);status.textContent="Demo ID copied.";}
-  catch{status.textContent="Copy unavailable. Select the visible demo ID to copy it manually.";}
+  const sequence=++feedbackSequence;
+  let message;
+  try{await navigator.clipboard.writeText(demoId);message="Demo ID copied.";}
+  catch{message="Copy unavailable. Select the visible demo ID to copy it manually.";}
+  if(sequence===feedbackSequence&&status.isConnected)status.textContent=message;
  };
  scrollTo(0,0)}
 

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaji marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively Nigerian street market, friendly and quick to use on a phone
+   IDEA: a market stall's price tag, bright awnings over a tidy grid of goods
+   PICTURE: the ad grid itself, each item a coloured tile with a drawn icon
+   COLOUR and TYPE: tomato red dominant, deep teal support, sunflower accent; Archivo
+   LAYOUT: sticky tomato header with state chip + search, guides, filters, two-column grid */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f2,#140d08);--card:light-dark(#fff,#21160f);--ink:light-dark(#22140a,#f7eee6);
+--mute:light-dark(#6b5e55,#b7aaa0);--line:light-dark(#ece4dc,#3a302a);
+--red:#f26a12;--deep:light-dark(#b9470a,#ffa767);--teal:var(--deep);--sun:#ffcf4a;--soft:light-dark(#ffeedf,#2e1d11);--shadow:0 1px 2px rgb(60 25 0/.06),0 6px 18px rgb(60 25 0/.07)}
+:root{--line:light-dark(#f1e3d6,#3a2a1e);--mute:light-dark(#7a6555,#c1ad9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,#ff8a2b,#f2600a 70%);color:#fff;padding:10px 14px 14px;border-radius:0 0 20px 20px;box-shadow:0 6px 20px rgb(242 96 10/.25)}
+.hello{max-width:1100px;margin:6px auto 0;font-size:14px;opacity:.95}
+.bar{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:24px;text-decoration:none;color:#fff;letter-spacing:-.5px}
+.logo svg{width:28px;height:28px}
+.chip-state{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:#fff;color:#1c1410;font-weight:600;font-size:15px;max-width:60%}
+.chip-state span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-state svg{flex:none;width:16px;height:16px;color:var(--red)}
+.search{max-width:1100px;margin:10px auto 0;position:relative}
+.search input{width:100%;height:46px;border-radius:12px;border:0;padding:0 14px 0 42px;font-size:16px;background:#fff;color:#1c1410}
+.search svg{position:absolute;left:13px;top:13px;width:20px;height:20px;color:#8a7b70}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 96px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.nav a,.nav button{display:grid;justify-items:center;gap:2px;min-height:54px;align-content:center;border:0;background:none;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none}
+.nav svg{width:22px;height:22px}.nav .on{color:var(--red)}
+.nav .sell span{width:40px;height:40px;margin-top:-18px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgb(242 96 10/.4)}
+@media(min-width:900px){.nav{max-width:480px;left:50%;transform:translateX(-50%);bottom:14px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:20px;margin:0}
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.guide{display:flex;flex-direction:column;gap:4px;text-align:left;border:0;border-radius:14px;padding:14px;min-height:96px;color:#fff;text-decoration:none}
+.guide b{font-size:17px}.guide small{font-size:13px;opacity:.9;line-height:1.3}
+.guide{position:relative;overflow:hidden;box-shadow:var(--shadow)}.guide::after{content:'';position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;border-radius:50%;background:rgb(255 255 255/.14)}
+.g-buy{background:linear-gradient(150deg,#ff9a3d,#f26a12);color:#fff}.g-sell{background:light-dark(#2a170a,#fff1e4);color:light-dark(#fff,#2a170a)}
+.guide .go{font-size:13px;font-weight:700;margin-top:auto;opacity:1}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.count{color:var(--mute);font-size:14px;white-space:nowrap}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.pill[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.cats{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:68px;border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.cat span{width:60px;height:60px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--soft);border:2.5px solid var(--card);box-shadow:0 0 0 1.5px var(--line);color:var(--deep)}
+.cat span img{width:100%;height:100%;object-fit:cover}.cat span svg{width:26px;height:26px}
+.cat[aria-pressed=true] span{box-shadow:0 0 0 2.5px var(--red)}.cat[aria-pressed=true]{color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.guides{grid-template-columns:repeat(2,minmax(0,320px))}}
+.ad{display:block;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--line);transition:transform .15s}
+.ad:hover{transform:translateY(-2px)}
+.tile{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.car{position:relative;margin-bottom:18px}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;outline-offset:3px}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;height:168px;border-radius:18px;overflow:hidden;border:0;padding:0;text-align:left;color:#fff;display:block;text-decoration:none;background:#3a1a06}
+@media(min-width:900px){.slide{flex-basis:calc(50% - 5px);height:200px}}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(45 16 0/.88),rgb(45 16 0/.45) 55%,rgb(45 16 0/0))}
+.slide .txt{position:absolute;inset:16px auto 16px 16px;z-index:1;display:flex;flex-direction:column;gap:4px;max-width:62%}
+.slide .k{font-size:12px;font-weight:700;color:var(--sun)}
+.slide b{font-size:21px;line-height:1.12}.slide small{font-size:13px;line-height:1.35;opacity:.92}
+.slide .cta{margin-top:auto;align-self:flex-start;background:var(--red);padding:7px 14px;border-radius:18px;font-size:13px;font-weight:700}
+.arw{position:absolute;top:66px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgb(255 255 255/.9);color:#2a170a;display:grid;place-items:center;box-shadow:var(--shadow)}
+.arw svg{width:18px;height:18px}.arw.l{left:6px}.arw.r{right:6px}
+@media(max-width:599px){.arw{display:none}}@media(min-width:900px){.arw{top:82px}}
+.dots{display:flex;justify-content:center;margin-top:4px}
+.dots button{width:24px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::before{content:'';width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}
+.dots button[aria-current=true]::before{width:20px;background:var(--red)}
+.tile{background:var(--soft);overflow:hidden}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgb(255 255 255/.92);display:grid;place-items:center;color:#1c1410;z-index:1}
+.heart svg{width:19px;height:19px}.heart[aria-pressed=true]{color:var(--red)}.heart[aria-pressed=true] path{fill:currentColor}
+.ad:hover img{transform:scale(1.04)}.tile img{transition:transform .3s}
+.tag{z-index:1;position:absolute;left:8px;top:8px;background:var(--sun);color:#1c1410;font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px}
+.ad .info{padding:8px 10px 10px}
+.price{font-weight:800;font-size:16px;white-space:nowrap;color:var(--deep)}
+.ad{box-shadow:var(--shadow);border-color:transparent!important;border-radius:16px!important}
+.ad .t{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.loc{display:flex;align-items:center;gap:3px;color:var(--mute);font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc svg{flex:none;width:13px;height:13px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--mute);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;font-weight:600;color:var(--teal);margin-bottom:6px}
+.big{border-radius:16px;aspect-ratio:16/10;max-height:340px;width:100%}
+.detail{display:grid;gap:14px}
+@media(min-width:800px){.detail{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px;margin-top:6px}
+.seller{display:flex;align-items:center;gap:12px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--teal)}
+.safe{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.safe b{display:block;margin-bottom:4px}
+.safe ul{margin:0;padding-left:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;font-weight:800;font-size:16px;background:var(--red);color:#fff;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.phone{font-size:24px;font-weight:800;text-align:center;letter-spacing:.5px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+ol.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 58px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#1c1410;font-weight:800;display:grid;place-items:center}
+ol.steps b{display:block}
+.sheet{position:fixed;inset:0;z-index:20;background:rgb(20 12 8/.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px 18px}
+@media(min-width:600px){.sheet{align-items:center}.panel{border-radius:20px}}
+.panel p{margin:6px 0 14px;color:var(--mute)}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;text-align:left;padding:0 14px}
+.st[aria-pressed=true]{border-color:var(--red);background:var(--soft);box-shadow:inset 0 0 0 1px var(--red)}
+.cities{margin:14px 0 4px}
+.cities .row{flex-wrap:wrap;overflow:visible}
+.x{float:right;border:0;background:none;min-width:44px;min-height:44px;font-size:22px;color:var(--mute);margin:-10px -8px 0 0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1c1410;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:calc(100% - 28px);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.sample{font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Jaji home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6a2 2 0 012-2h10l12 12-12 12L4 16z" fill="#fff"/><circle cx="10" cy="10" r="2.6" fill="#f26a12"/></svg>Jaji
+    </a>
+    <button class="chip-state" id="stateBtn" aria-label="Change location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span id="stateLbl">Pick state</span>
+    </button>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="What are you looking for?" aria-label="Search ads" autocomplete="off">
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="panel">
+    <button class="x" id="sheetX" aria-label="Close">×</button>
+    <h2 id="sheetT">Where are you shopping?</h2>
+    <p>Pick your state and we'll show what's trending near you.</p>
+    <div class="states" id="states"></div>
+    <div class="cities" id="cities"></div>
+    <button class="btn" id="go" style="margin-top:14px" disabled>Choose a state</button>
+  </div>
+</div>
+<nav class="nav" aria-label="Main">
+  <a href="#home" id="nHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <button id="nSaved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
+  <a href="#guide-sell" class="sell" id="nSell"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></span>Sell</a>
+  <button id="nLoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const STATES={"Lagos":["Ikeja","Lekki","Yaba"],"FCT Abuja":["Wuse","Garki","Gwarinpa"],"Rivers":["Port Harcourt","Obio-Akpor","Bonny"],"Oyo":["Ibadan","Ogbomoso"],"Kano":["Kano City","Nassarawa"],"Enugu":["Enugu City","Nsukka"]};
+const IC={
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ car:'<path d="M3 13l2.2-5h13.6L21 13v5H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/><path d="M3 13h18"/>',
+ home:'<path d="M4 9h16v6H4z"/><path d="M6 9V6h12v3M6 15v3M18 15v3"/>',
+ fashion:'<path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z"/>',
+ tech:'<rect x="4" y="5" width="16" height="10" rx="1"/><path d="M2 19h20"/>',
+ property:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'};
+const CATS={phone:["Phones","#e2412f","#ffe3dc"],car:["Cars","#0e6f78","#d6f1f2"],home:["Furniture","#9a5b12","#fbe9cf"],fashion:["Fashion","#b0247a","#fadcee"],tech:["Electronics","#3d4fb8","#e0e5fb"],property:["Property","#2f7a2f","#dff0d8"]};
+const POOL=[
+ ["Tecno Camon 20, 256GB, clean","phone",185000],["Toyota Corolla 2012, foreign used","car",6800000],["6-seater L-shaped fabric sofa","home",420000],
+ ["Ankara two-piece set, size M","fashion",18000],["HP EliteBook 840 G5, 16GB RAM","tech",310000],["Self-contain room, tiled, own meter","property",450000],
+ ["iPhone 12, 128GB, UK used","phone",420000],["Honda Accord 2010, AC chilling","car",4200000],["Mahogany dining table with 6 chairs","home",380000],
+ ["Men's leather loafers, size 43","fashion",25000],["43-inch smart TV, wall bracket inc.","tech",235000],["2-bedroom flat for rent, gated","property",1800000],
+ ["Samsung Galaxy A34, boxed","phone",265000],["Lexus RX 350 2011, full option","car",9500000],["Queen-size bed frame + mattress","home",290000],
+ ["Lace aso-ebi fabric, 5 yards","fashion",42000],["Inverter 3.5kVA with 2 batteries","tech",680000],["Shop space on busy street, 12x12","property",900000],
+ ["Infinix Hot 30, 128GB","phone",120000],["Kia Rio 2015, low mileage","car",3600000],["Office chair, mesh back, adjustable","home",65000],
+ ["Kids' school sandals, size 32","fashion",9500],["PS5 slim with two pads","tech",560000],["Half plot of land, C of O","property",8500000],
+ ["Itel A70, dual SIM, new","phone",78000],["Toyota Sienna 2009, 7 seats","car",5900000],["Standing fan, 18-inch, rechargeable","tech",48000],
+ ["Agbada set with cap, embroidered","fashion",55000],["3-door wardrobe, white","home",210000],["Mini flat, newly built, water inside","property",1200000]];
+const NAMES=["Chidi O.","Amaka E.","Tunde A.","Halima S.","Ifeanyi N.","Zainab M.","Segun B.","Ngozi U.","Musa K.","Blessing T.","Emeka I.","Funmi R.","Sani D.","Ada C.","Kunle F.","Aisha Y."];
+const DESC={
+ phone:"Neat condition, no cracks, battery lasts all day. Comes with charger. You can test it fully before paying.",
+ car:"Engine and gear in good shape, papers complete. Bring your mechanic to inspect. Price slightly negotiable.",
+ home:"Strong and well kept. Pick-up from my place, or I can help arrange delivery within the city for a small fee.",
+ fashion:"Good quality, worn once or brand new. Real colours as shown. Can meet at a public place to try on.",
+ tech:"Working perfectly, tested in front of buyer. Original parts. No swap, cash or transfer after checking.",
+ property:"Clean and secure area, good road. Inspection by appointment. Agreement and receipt provided."};
+const ADS=[];
+Object.keys(STATES).forEach((s,k)=>{const cs=STATES[s];for(let i=0;i<10;i++){
+ const pi=(k*5+i*7)%30,p=POOL[pi],f=.85+((k*7+i*13)%30)/100,r=p[2]>1e6?50000:500;
+ ADS.push({id:k*10+i,img:pi,s,city:cs[(i+k)%cs.length],t:p[0],cat:p[1],price:Math.round(p[2]*f/r)*r,
+  seller:NAMES[(k*3+i)%NAMES.length],since:2016+((i+k)%9),ago:((i*5+k)%9)+1,unit:(i+k)%3?"days":"hours",
+  hot:i<3,ph:"0700 000 "+String(1000+k*10+i).slice(-4)})}});
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const naira=n=>"₦"+n.toLocaleString("en-NG");
+const icon=(c,sz)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${CATS[c][1]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"${sz?` style="width:${sz};height:${sz}"`:""}>${IC[c]}</svg>`;
+const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/></svg>';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let st={state:store.get("jaji-state"),city:store.get("jaji-city")||"",cat:"",q:""};
+if(st.state&&!STATES[st.state])st.state=null;
+
+let saved=new Set((store.get("jaji-saved")||"").split(",").filter(Boolean).map(Number));
+const heart=a=>`<button class="heart" data-save="${a.id}" aria-pressed="${saved.has(a.id)}" aria-label="Save ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button>`;
+let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)};
+
+const card=a=>`<a class="ad" href="#ad-${a.id}"><div class="tile">${a.hot?'<span class="tag">Hot</span>':""}${heart(a)}<img src="img/p${String(a.img).padStart(2,"0")}.webp" alt="${esc(a.t)}" loading="lazy"></div>
+<div class="info"><div class="price">${naira(a.price)}</div><div class="t">${esc(a.t)}</div><div class="loc">${pin}${esc(a.city)}, ${esc(a.s)}</div></div></a>`;
+
+function list(){const q=st.q.trim().toLowerCase();
+ return ADS.filter(a=>a.s===st.state&&(!st.city||a.city===st.city)&&(!st.cat||(st.cat==="saved"?saved.has(a.id):a.cat===st.cat))&&(!q||a.t.toLowerCase().includes(q)||CATS[a.cat][0].toLowerCase().includes(q)))}
+
+function home(){
+ if(!st.state){$("app").innerHTML="";return}
+ $("app").innerHTML=`
+ <section class="car" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="track" id="track" tabindex="0">${SLIDES().map((d,i)=>`<${d.href?'a href="'+d.href+'"':'button data-cat="'+d.cat+'"'} class="slide" aria-label="Slide ${i+1} of 4: ${d.b}"><img src="img/p${d.img}.webp" alt=""><span class="txt"><span class="k">${d.k}</span><b>${d.b}</b><small>${d.s}</small><span class="cta">${d.c}</span></span></${d.href?'a':'button'}>`).join("")}</div>
+  <button class="arw l" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arw r" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dots" id="dots">${[0,1,2,3].map(i=>`<button aria-label="Go to slide ${i+1}"></button>`).join("")}</div>
+ </section>
+ <div class="guides">
+  <a class="guide g-buy" href="#guide-buy"><b>How to Buy</b><small>5 steps to buy safely</small><span class="go">Read guide →</span></a>
+  <a class="guide g-sell" href="#guide-sell"><b>How to Sell</b><small>Get your first buyer fast</small><span class="go">Read guide →</span></a>
+ </div>
+ <div class="head"><h1 id="ttl"></h1><span class="count" id="cnt"></span></div>
+ <div class="row" id="cityRow" aria-label="Filter by city"></div>
+ <div class="cats" id="catRow" aria-label="Filter by category"></div>
+ <div class="grid" id="grid"></div>
+ <p class="sample">Sample ads and sellers for testing. None are real.</p>`;
+ grid();initCar()}
+
+const SLIDES=()=>{const p=esc(st.state);return[
+ {img:"01",cat:"car",k:"Trending now",b:"Cars in "+p,s:"Foreign used and Nigerian used, checked by you before you pay.",c:"See cars"},
+ {img:"06",cat:"phone",k:"Fresh today",b:"Phones for every budget",s:"From budget Androids to UK-used iPhones near you.",c:"Shop phones"},
+ {img:"11",cat:"property",k:"Move in soon",b:"Homes and shops to rent",s:"Self-contains, flats and shop spaces in "+p+".",c:"Find a place"},
+ {img:"16",href:"#guide-buy",k:"Stay safe",b:"Buy safely in 5 steps",s:"Meet in public, check first, never pay in advance.",c:"Read the guide"}]};
+let carT;
+function initCar(){
+ const t=$("track");if(!t)return;const n=t.children.length,dots=[...$("dots").children];let i=0,paused=false;
+ const w=()=>t.children[0].offsetWidth+10,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const mark=()=>dots.forEach((d,k)=>d.setAttribute("aria-current",k===i));
+ const go=k=>{i=(k+n)%n;if(i*w()>t.scrollWidth-t.clientWidth+5)i=0;t.scrollTo({left:i*w(),behavior:rm?"auto":"smooth"});mark()};
+ t.addEventListener("scroll",()=>{const k=Math.min(n-1,Math.round(t.scrollLeft/w()));if(k!==i){i=k;mark()}},{passive:true});
+ dots.forEach((d,k)=>d.onclick=()=>go(k));$("prev").onclick=()=>go(i-1);$("next").onclick=()=>go(i+1);
+ t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(i+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(i-1)}});
+ ["pointerenter","touchstart","focusin"].forEach(ev=>t.addEventListener(ev,()=>paused=true,{passive:true}));
+ ["pointerleave","focusout"].forEach(ev=>t.addEventListener(ev,()=>paused=false));
+ t.addEventListener("touchend",()=>setTimeout(()=>paused=false,5000),{passive:true});
+ mark();clearInterval(carT);if(!rm)carT=setInterval(()=>{if(!document.body.contains(t))return clearInterval(carT);if(!paused&&!document.hidden)go(i+1)},4500)}
+
+function grid(){
+ if(!$("grid"))return;
+ const L=list(),place=st.city||st.state;
+ $("ttl").textContent=(st.q?"Results in ":"Trending in ")+place;
+ $("cnt").textContent=L.length+(L.length===1?" ad":" ads");
+ $("cityRow").innerHTML=["",...STATES[st.state]].map(c=>`<button class="pill" data-city="${esc(c)}" aria-pressed="${st.city===c}">${c?esc(c):"All of "+esc(st.state)}</button>`).join("");
+ const CI={phone:6,car:1,home:2,fashion:3,tech:10,property:11};
+ $("catRow").innerHTML=`<button class="cat" data-cat="" aria-pressed="${!st.cat}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>All</button>`
+  +Object.keys(CATS).map(c=>`<button class="cat" data-cat="${c}" aria-pressed="${st.cat===c}"><span><img src="img/p${String(CI[c]).padStart(2,"0")}.webp" alt=""></span>${CATS[c][0]}</button>`).join("")
+  +`<button class="cat" data-cat="saved" aria-pressed="${st.cat==="saved"}"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Saved (${saved.size})</button>`;
+ navOn();
+ $("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty"><b>${st.cat==="saved"?"No saved ads here yet.":"No ads match here yet."}</b><br>${st.cat==="saved"?"Tap the heart on any ad to keep it for later.":"Try another city or clear your search."}</div>`}
+
+function adPage(id){
+ const a=ADS.find(x=>x.id===id);if(!a)return home();
+ const more=ADS.filter(x=>x.s===a.s&&x.id!==a.id&&x.cat===a.cat).concat(ADS.filter(x=>x.s===a.s&&x.id!==a.id&&x.cat!==a.cat)).slice(0,4);
+ $("app").innerHTML=`
+ <button class="back" data-back>← Back to ads</button>
+ <div class="detail">
+  <div class="tile big">${heart(a)}<img src="img/p${String(a.img).padStart(2,"0")}.webp" alt="${esc(a.t)}"></div>
+  <div style="display:grid;gap:12px">
+   <div class="box"><div class="price" style="font-size:26px">${naira(a.price)}</div><h1 style="font-size:22px;margin-top:4px">${esc(a.t)}</h1>
+    <div class="meta"><span>${pin.replace("<svg",'<svg style="width:13px;height:13px;vertical-align:-1px"')} ${esc(a.city)}, ${esc(a.s)}</span><span>${CATS[a.cat][0]}</span><span>Posted ${a.ago} ${a.ago===1?a.unit.slice(0,-1):a.unit} ago</span></div>
+    <p style="margin:10px 0 0">${esc(DESC[a.cat])}</p></div>
+   <div class="box"><div class="seller"><div class="av">${esc(a.seller[0])}</div><div><b>${esc(a.seller)}</b><div class="note">On Jaji since ${a.since}</div></div></div>
+    <div id="contact" style="margin-top:12px">
+     <div class="safe"><b>Before you contact the seller</b><ul><li>Meet in a busy public place.</li><li>Check the item well before you pay.</li><li>Never send money in advance.</li></ul></div>
+     <button class="btn" id="show" style="margin-top:10px">Show contact</button>
+    </div></div>
+  </div>
+ </div>
+ <div class="head" style="margin-top:26px"><h2>More in ${esc(a.s)}</h2></div>
+ <div class="grid">${more.map(card).join("")}</div>`;
+ $("show").onclick=()=>{
+  $("contact").innerHTML=`<div class="note" style="text-align:center">Call or message ${esc(a.seller)}</div><div class="phone">${a.ph}</div>
+   <div class="btns"><button class="btn" id="call">Call seller</button><button class="btn alt" id="copy">Copy number</button></div>
+   <p class="note" style="margin:8px 0 0">Sample number for testing. Say you saw the ad on Jaji.</p>`;
+  $("call").onclick=()=>toast("Test version: in the real app this would call "+a.seller+".");
+  $("copy").onclick=()=>{navigator.clipboard.writeText(a.ph.replace(/ /g,"")).then(()=>toast("Number copied"),()=>toast("Copy not allowed here. Number: "+a.ph))};
+ };
+ scrollTo(0,0)}
+
+const GUIDES={
+ buy:["How to Buy on Jaji","Buying from someone you've never met is easy when you follow a few simple habits.",[
+  ["Search near you","Pick your state and city so you only see sellers you can actually meet."],
+  ["Read the ad closely","Check the price, condition and photos. Ask questions if anything is unclear."],
+  ["Talk to the seller first","Call or message to confirm the item is still available and agree where to meet."],
+  ["Meet in a busy public place","Choose a mall, bank front or busy junction in daylight. Bring a friend if you can."],
+  ["Check, then pay","Inspect and test the item before paying. Never send money in advance."]]],
+ sell:["How to Sell on Jaji","Good ads sell faster. Here is how to get your first buyer.",[
+  ["Take clear photos","Use daylight and show the item from every side, including any marks."],
+  ["Write an honest title","Say what it is, the model and the condition, for example 'iPhone 12, 128GB, UK used'."],
+  ["Set a fair price","Look at similar ads in your state so your price makes sense to buyers."],
+  ["Answer buyers quickly","Keep your phone close. Fast replies turn questions into sales."],
+  ["Sell safely","Meet in public, let the buyer check the item, and only hand it over after you have the money."]]]};
+function guidePage(k){
+ const g=GUIDES[k];
+ $("app").innerHTML=`<button class="back" data-back>← Back to ads</button><h1>${g[0]}</h1><p style="color:var(--mute);margin:8px 0 0;max-width:60ch">${g[1]}</p>
+ <ol class="steps">${g[2].map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join("")}</ol>
+ ${k==="buy"?`<a class="btn" href="#home">See ads in ${esc(st.state||"your state")}</a>`:`<a class="btn alt" href="#guide-buy">Read How to Buy</a><p class="note" style="text-align:center">Posting your own ad comes in a later version.</p>`}`;
+ scrollTo(0,0)}
+
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith("ad-"))adPage(+h.slice(3));
+ else if(h==="guide-buy"||h==="guide-sell")guidePage(h.slice(6));
+ else home();
+ $("stateLbl").textContent=st.state?(st.city?st.city+", ":"")+st.state:"Pick state"}
+
+/* State sheet (EXP-001: ask before showing trending ads) */
+let pick={s:null,c:""},first=false;
+function openSheet(isFirst){first=isFirst;pick={s:st.state,c:st.city};$("sheetX").hidden=isFirst;$("sheet").hidden=false;drawSheet();setTimeout(()=>$("states").querySelector("button")?.focus(),30)}
+function closeSheet(){if(first)return;$("sheet").hidden=true}
+function drawSheet(){
+ $("states").innerHTML=Object.keys(STATES).map(s=>`<button class="st" data-s="${esc(s)}" aria-pressed="${pick.s===s}">${esc(s)}</button>`).join("");
+ $("cities").innerHTML=pick.s?`<b style="font-size:14px">City (optional)</b><div class="row" style="margin-top:6px">${["",...STATES[pick.s]].map(c=>`<button class="pill" data-c="${esc(c)}" aria-pressed="${pick.c===c}">${c?esc(c):"Whole state"}</button>`).join("")}</div>`:"";
+ $("go").disabled=!pick.s;$("go").textContent=pick.s?"Show ads in "+(pick.c||pick.s):"Choose a state"}
+$("states").onclick=e=>{const b=e.target.closest("[data-s]");if(b){pick={s:b.dataset.s,c:""};drawSheet()}};
+$("cities").onclick=e=>{const b=e.target.closest("[data-c]");if(b){pick.c=b.dataset.c;drawSheet()}};
+$("go").onclick=()=>{st.state=pick.s;st.city=pick.c;st.cat="";store.set("jaji-state",st.state);store.set("jaji-city",st.city);first=false;$("sheet").hidden=true;
+ if(location.hash&&location.hash!=="#home")location.hash="home";else route()};
+$("sheetX").onclick=closeSheet;
+$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+$("stateBtn").onclick=()=>openSheet(!st.state);
+
+$("app").onclick=e=>{
+ const h=e.target.closest("[data-save]");
+ if(h){e.preventDefault();e.stopPropagation();const id=+h.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set("jaji-saved",[...saved].join(","));
+  document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",saved.has(id)));toast(saved.has(id)?"Saved. Find it under ♥ Saved.":"Removed from saved");if(st.cat==="saved"||$("catRow"))grid();return}
+ const c=e.target.closest("[data-city]"),k=e.target.closest("[data-cat]"),b=e.target.closest("[data-back]");
+ if(c){st.city=c.dataset.city;store.set("jaji-city",st.city);grid();$("stateLbl").textContent=(st.city?st.city+", ":"")+st.state}
+ if(k){st.cat=k.dataset.cat;grid();if(k.classList.contains("slide"))$("ttl").scrollIntoView({behavior:"smooth"})}
+ if(b){location.hash="home"}};
+$("q").oninput=e=>{st.q=e.target.value;if(location.hash.startsWith("#ad-")||location.hash.startsWith("#guide")){location.hash="home"}else grid()};
+
+function navOn(){const h=location.hash.slice(1);$("nHome").classList.toggle("on",!h.startsWith("guide")&&!h.startsWith("ad-")&&st.cat!=="saved");$("nSaved").classList.toggle("on",st.cat==="saved"&&!h.startsWith("guide")&&!h.startsWith("ad-"));$("nSell").classList.toggle("on",h==="guide-sell")}
+$("nSaved").onclick=()=>{st.cat="saved";if(location.hash.slice(1).match(/^(ad-|guide)/))location.hash="home";else grid();scrollTo(0,0)};
+$("nLoc").onclick=()=>openSheet(!st.state);
+$("nHome").onclick=()=>{if(st.cat==="saved"){st.cat="";setTimeout(grid,0)}};
+window.addEventListener("hashchange",()=>{route();navOn()});
+route();navOn();
+if(!st.state)openSheet(true);
+}
+</script>
+</body>
+</html>

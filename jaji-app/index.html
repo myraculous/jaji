@@ -263,7 +263,7 @@ function home(){
 function grid(){
  if(!$("grid"))return;
  const L=list(),place=st.city||st.state;
- $("ttl").textContent=(st.q?"Results in ":"Trending in ")+place;
+ $("ttl").textContent=st.cat==="saved"?"Saved listings":(st.q?"Results in ":"Trending in ")+place;
  $("cnt").textContent=L.length+(L.length===1?" ad":" ads");
  $("cityRow").innerHTML=["",...STATES[st.state]].map(c=>`<button class="pill" data-city="${esc(c)}" aria-pressed="${st.city===c}">${c?esc(c):"All of "+esc(st.state)}</button>`).join("");
  const CI={phone:6,car:1,home:2,fashion:3,tech:10,property:11};
@@ -345,6 +345,13 @@ function guidePage(k){
 
 function route(){
  const h=location.hash.slice(1);
+ const informational=["about","contact","guide-buy","guide-sell"].includes(h);
+ if(!st.state){
+  if(informational&&first)$("sheet").hidden=true;
+  if(!informational&&$("sheet").hidden)openSheet(true);
+ }
+ if(h==="saved")st.cat="saved";
+ else if(st.cat==="saved")st.cat="";
  if(/^ad-\d+$/.test(h))adPage(Number(h.slice(3)));
  else if(h==="guide-buy"||h==="guide-sell")guidePage(h.slice(6));
  else if(h==="about"||h==="contact"){
@@ -371,10 +378,10 @@ function drawSheet(){
 $("states").onclick=e=>{const b=e.target.closest("[data-s]");if(b){pick={s:b.dataset.s,c:""};drawSheet();$("states").querySelector("[aria-pressed=true]")?.focus()}};
 $("cities").onclick=e=>{const b=e.target.closest("[data-c]");if(b){pick.c=b.dataset.c;drawSheet();$("cities").querySelector("[aria-pressed=true]")?.focus()}};
 $("go").onclick=()=>{
- const preserveListing=first&&/^#ad-\d+$/.test(location.hash);
+ const preserveDestination=first&&(/^#ad-\d+$/.test(location.hash)||location.hash==="#saved");
  st.state=pick.s;st.city=pick.c;st.cat="";st.q="";$("q").value="";
  store.set("jaji-state",st.state);store.set("jaji-city",st.city);first=false;$("sheet").hidden=true;
- if(preserveListing){route();$("app").focus({preventScroll:true});}
+ if(preserveDestination){route();$("app").focus({preventScroll:true});}
  else if(location.hash==="#browse")route();else location.hash="browse";
 };
 $("sheetX").onclick=closeSheet;
@@ -390,24 +397,26 @@ document.addEventListener("keydown",e=>{
 $("stateBtn").onclick=()=>openSheet(!st.state);
 
 $("app").onclick=e=>{
- if(e.target.closest("[data-clear-filters]")){st.city="";st.cat="";st.q="";$("q").value="";store.set("jaji-city","");route();$("browse")?.focus();return;}
+ if(e.target.closest("[data-clear-filters]")){st.city="";st.cat="";st.q="";$("q").value="";store.set("jaji-city","");if(location.hash==="#browse")route();else location.hash="browse";return;}
  const h=e.target.closest("[data-save]");
  if(h){e.preventDefault();e.stopPropagation();const id=+h.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set("jaji-saved",[...saved].join(","));
   document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",saved.has(id)));toast(saved.has(id)?"Saved. Find it under ♥ Saved.":"Removed from saved");if(st.cat==="saved"||$("catRow"))grid();return}
  const c=e.target.closest("[data-city]"),k=e.target.closest("[data-cat]"),b=e.target.closest("[data-back]");
  if(c){st.city=c.dataset.city;store.set("jaji-city",st.city);grid();$("stateLbl").textContent=(st.city?st.city+", ":"")+st.state}
- if(k){st.cat=k.dataset.cat;grid()}
+ if(k){
+  if(k.dataset.cat==="saved"){location.hash="saved";return;}
+  st.cat=k.dataset.cat;
+  if(location.hash==="#saved")location.hash="browse";else grid();
+ }
  if(b){location.hash="home"}};
 $("q").oninput=e=>{st.q=e.target.value;if($("grid"))grid();else location.hash="home"};
 
-function navOn(){const h=location.hash.slice(1);$("nHome").classList.toggle("on",!h.startsWith("guide")&&!h.startsWith("ad-")&&st.cat!=="saved");$("nSaved").classList.toggle("on",st.cat==="saved"&&!h.startsWith("guide")&&!h.startsWith("ad-"));$("nSell").classList.toggle("on",h==="guide-sell")}
-$("nSaved").onclick=()=>{st.cat="saved";if(!$("grid"))location.hash="home";else grid();scrollTo(0,0)};
+function navOn(){const h=location.hash.slice(1);$("nHome").classList.toggle("on",["","home","browse"].includes(h));$("nSaved").classList.toggle("on",h==="saved");$("nSell").classList.toggle("on",h==="guide-sell")}
+$("nSaved").onclick=()=>{location.hash="saved";scrollTo(0,0)};
 $("nLoc").onclick=()=>openSheet(!st.state);
-$("nHome").onclick=()=>{if(st.cat==="saved"){st.cat="";setTimeout(grid,0)}};
 window.addEventListener("hashchange",()=>{route();navOn()});
 document.querySelector(".skip-link").onclick=e=>{e.preventDefault();$("app").focus();};
 route();navOn();
-if(!st.state)openSheet(true);
 }
 </script>
 </body>

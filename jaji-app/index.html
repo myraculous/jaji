@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jaji marketplace</title>
+<meta name="description" content="Browse sample local listings and check pickup details before trying seller contact on Jaji.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -12,10 +13,10 @@
    PICTURE: the ad grid itself, each item a coloured tile with a drawn icon
    COLOUR and TYPE: tomato red dominant, deep teal support, sunflower accent; Archivo
    LAYOUT: sticky tomato header with state chip + search, guides, filters, two-column grid */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fff8f2,#140d08);--card:light-dark(#fff,#21160f);--ink:light-dark(#22140a,#f7eee6);
 --mute:light-dark(#6b5e55,#b7aaa0);--line:light-dark(#ece4dc,#3a302a);
---red:#f26a12;--deep:light-dark(#b9470a,#ffa767);--teal:var(--deep);--sun:#ffcf4a;--soft:light-dark(#ffeedf,#2e1d11);--shadow:0 1px 2px rgb(60 25 0/.06),0 6px 18px rgb(60 25 0/.07)}
+--red:#a83d08;--brand:#f26a12;--deep:#a83d08;--teal:var(--deep);--sun:#ffcf4a;--soft:light-dark(#ffeedf,#2e1d11);--shadow:0 1px 2px rgb(60 25 0/.06),0 6px 18px rgb(60 25 0/.07)}
 :root{--line:light-dark(#f1e3d6,#3a2a1e);--mute:light-dark(#7a6555,#c1ad9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -23,10 +24,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.top{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,#ff8a2b,#f2600a 70%);color:#fff;padding:10px 14px 14px;border-radius:0 0 20px 20px;box-shadow:0 6px 20px rgb(242 96 10/.25)}
+.top{background:var(--card);color:var(--ink);padding:16px 16px 12px;border-bottom:1px solid var(--line)}
 .hello{max-width:1100px;margin:6px auto 0;font-size:14px;opacity:.95}
 .bar{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:24px;text-decoration:none;color:#fff;letter-spacing:-.5px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:28px;text-decoration:none;color:var(--red);letter-spacing:-.5px}
 .logo svg{width:28px;height:28px}
 .chip-state{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:#fff;color:#1c1410;font-weight:600;font-size:15px;max-width:60%}
 .chip-state span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -65,23 +66,6 @@ h2{font-size:20px;margin:0}
 .ad{display:block;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--line);transition:transform .15s}
 .ad:hover{transform:translateY(-2px)}
 .tile{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
-.car{position:relative;margin-bottom:18px}
-.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;outline-offset:3px}.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;height:168px;border-radius:18px;overflow:hidden;border:0;padding:0;text-align:left;color:#fff;display:block;text-decoration:none;background:#3a1a06}
-@media(min-width:900px){.slide{flex-basis:calc(50% - 5px);height:200px}}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(45 16 0/.88),rgb(45 16 0/.45) 55%,rgb(45 16 0/0))}
-.slide .txt{position:absolute;inset:16px auto 16px 16px;z-index:1;display:flex;flex-direction:column;gap:4px;max-width:62%}
-.slide .k{font-size:12px;font-weight:700;color:var(--sun)}
-.slide b{font-size:21px;line-height:1.12}.slide small{font-size:13px;line-height:1.35;opacity:.92}
-.slide .cta{margin-top:auto;align-self:flex-start;background:var(--red);padding:7px 14px;border-radius:18px;font-size:13px;font-weight:700}
-.arw{position:absolute;top:66px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgb(255 255 255/.9);color:#2a170a;display:grid;place-items:center;box-shadow:var(--shadow)}
-.arw svg{width:18px;height:18px}.arw.l{left:6px}.arw.r{right:6px}
-@media(max-width:599px){.arw{display:none}}@media(min-width:900px){.arw{top:82px}}
-.dots{display:flex;justify-content:center;margin-top:4px}
-.dots button{width:24px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center}
-.dots button::before{content:'';width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}
-.dots button[aria-current=true]::before{width:20px;background:var(--red)}
 .tile{background:var(--soft);overflow:hidden}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .heart{position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgb(255 255 255/.92);display:grid;place-items:center;color:#1c1410;z-index:1}
 .heart svg{width:19px;height:19px}.heart[aria-pressed=true]{color:var(--red)}.heart[aria-pressed=true] path{fill:currentColor}
@@ -108,7 +92,7 @@ h2{font-size:20px;margin:0}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;font-weight:800;font-size:16px;background:var(--red);color:#fff;text-decoration:none}
 .btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.phone{font-size:24px;font-weight:800;text-align:center;letter-spacing:.5px;white-space:nowrap}
+.demo-id{font-size:20px;font-weight:800;overflow-wrap:anywhere;user-select:all}
 .note{font-size:13px;color:var(--mute)}
 ol.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s;display:grid;gap:10px}
 ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 58px;position:relative}
@@ -129,26 +113,56 @@ ol.steps b{display:block}
 .toast.on{opacity:1}
 .sample{font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.site-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.site-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;color:var(--mute);font-weight:600;text-decoration:none}
+.site-links a:hover,.site-links [aria-current=page]{color:var(--red);background:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.chip-state,.search input{border:1px solid #e1cfc0;border-radius:8px}
+.search label{display:block;font-weight:600;margin-bottom:4px}.search svg{top:auto;bottom:13px}
+:focus-visible{outline-color:var(--red);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;background:#22140a;color:#fff8f2;border-radius:16px;overflow:hidden;margin-bottom:24px}
+.hero-copy{align-self:center;padding:clamp(24px,5vw,56px)}
+.hero h1{max-width:12ch;font-size:clamp(36px,5vw,64px);line-height:1.03;letter-spacing:-.035em}
+.hero p{max-width:34ch;color:#e9cbb6;margin:14px 0 20px}
+.hero .btn{display:inline-flex;width:auto;padding:8px 16px;background:#ffad75;color:#22140a}
+.hero .btn:focus-visible{outline-color:#ffad75}
+.hero-photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));min-height:320px;gap:4px;padding:4px 4px 4px 0}
+.hero-photos img{width:100%;height:100%;min-height:0;object-fit:cover}.hero-photos img:first-child{grid-row:span 2}
+.grid{gap:12px}.ad{box-shadow:none;border-color:var(--line)!important}.ad:hover{transform:none;border-color:var(--red)!important}
+.ad{position:relative}.ad-link{display:block;color:inherit;text-decoration:none}.ad-link:focus-visible{outline-offset:-4px}.ad-link:hover .t{text-decoration:underline}
+.ad .t{font-size:16px}.price{font-variant-numeric:tabular-nums}.heart{width:44px;height:44px}
+.guide,.g-buy,.g-sell{min-height:0;background:var(--card);color:var(--ink);border:1px solid #e1cfc0;box-shadow:none}.guide::after{display:none}.guide .go{color:var(--red)}
+.btn{border-radius:8px;min-height:44px}.btn:not(.alt):hover{background:#873006}.btn:disabled{opacity:.6;cursor:not-allowed}
+.detail{gap:24px}.box{box-shadow:none}.listing-title{font-size:24px}.listing-price{font-size:28px}
+.pickup{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0;padding:12px 0}.pickup h2{font-size:18px}.pickup dl{margin:8px 0 0}.pickup dl div{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;padding:3px 0}.pickup dt{font-weight:600}.pickup dd{margin:0;overflow-wrap:anywhere}
+.contact-preview{background:var(--soft);border-radius:8px;padding:12px}.contact-preview p{margin:0 0 8px}.contact-status:not(:empty){margin:12px 0 0;color:var(--ink);font-size:14px}
+.panel{background:var(--card)}.st[aria-pressed=true]::before{content:'✓ ';color:var(--red)}
+.page-copy{max-width:68ch}.page-copy p{margin:12px 0 16px}.page-copy .btn{display:inline-flex;width:auto;padding:8px 16px}.site-footer{border-top:1px solid var(--line);background:var(--card);padding:16px 16px 80px;color:var(--mute)}.site-footer .bar{justify-content:space-between;flex-wrap:wrap}.site-footer p{margin:0}main{padding-bottom:40px}
+.skip-link{position:absolute;left:12px;top:12px;z-index:40;padding:8px;background:white;transform:translateY(-150%)}.skip-link:focus{transform:none}
+@media(max-width:640px){.top .bar{flex-wrap:wrap}.top .site-links{order:3;width:100%}.hero{grid-template-columns:1fr}.hero-photos{min-height:0;height:150px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr;padding:0 4px 4px}.hero-photos img:first-child{grid-row:auto}.grid{gap:8px}.btns{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#app">Skip to content</a>
 <header class="top">
   <div class="bar">
     <a class="logo" href="#home" aria-label="Jaji home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6a2 2 0 012-2h10l12 12-12 12L4 16z" fill="#fff"/><circle cx="10" cy="10" r="2.6" fill="#f26a12"/></svg>Jaji
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6a2 2 0 012-2h10l12 12-12 12L4 16z" fill="currentColor"/><circle cx="10" cy="10" r="2.6" fill="white"/></svg>Jaji
     </a>
+    <nav class="site-links" aria-label="Site"><a href="#home">Home</a><a href="#guide-buy">Safety guides</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <button class="chip-state" id="stateBtn" aria-label="Change location">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       <span id="stateLbl">Pick state</span>
     </button>
   </div>
   <div class="search">
+    <label for="q">Search ads</label>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" placeholder="What are you looking for?" aria-label="Search ads" autocomplete="off">
   </div>
 </header>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
+<footer class="site-footer"><div class="bar"><p>Sample listings and sellers. Contact is simulated.</p><nav class="site-links" aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></footer>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="panel">
@@ -199,11 +213,12 @@ const DESC={
  tech:"Working perfectly, tested in front of buyer. Original parts. No swap, cash or transfer after checking.",
  property:"Clean and secure area, good road. Inspection by appointment. Agreement and receipt provided."};
 const ADS=[];
+const pickupSlots=["Weekday evenings","Saturday afternoon","Sunday morning"];
 Object.keys(STATES).forEach((s,k)=>{const cs=STATES[s];for(let i=0;i<10;i++){
  const pi=(k*5+i*7)%30,p=POOL[pi],f=.85+((k*7+i*13)%30)/100,r=p[2]>1e6?50000:500;
  ADS.push({id:k*10+i,img:pi,s,city:cs[(i+k)%cs.length],t:p[0],cat:p[1],price:Math.round(p[2]*f/r)*r,
   seller:NAMES[(k*3+i)%NAMES.length],since:2016+((i+k)%9),ago:((i*5+k)%9)+1,unit:(i+k)%3?"days":"hours",
-  hot:i<3,ph:"0700 000 "+String(1000+k*10+i).slice(-4)})}});
+  pickup:{area:`${cs[(i+k)%cs.length]}, ${s}`,inspection:i%3===0?"By appointment":"Offered",availability:pickupSlots[i%pickupSlots.length]}})}});
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -213,14 +228,15 @@ const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 let st={state:store.get("jaji-state"),city:store.get("jaji-city")||"",cat:"",q:""};
-if(st.state&&!STATES[st.state])st.state=null;
+if(!Object.hasOwn(STATES,st.state))st.state=null;
+if(!st.state||!STATES[st.state].includes(st.city))st.city="";
 
 let saved=new Set((store.get("jaji-saved")||"").split(",").filter(Boolean).map(Number));
 const heart=a=>`<button class="heart" data-save="${a.id}" aria-pressed="${saved.has(a.id)}" aria-label="Save ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button>`;
 let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)};
 
-const card=a=>`<a class="ad" href="#ad-${a.id}"><div class="tile">${a.hot?'<span class="tag">Hot</span>':""}${heart(a)}<img src="img/p${String(a.img).padStart(2,"0")}.webp" alt="${esc(a.t)}" loading="lazy"></div>
-<div class="info"><div class="price">${naira(a.price)}</div><div class="t">${esc(a.t)}</div><div class="loc">${pin}${esc(a.city)}, ${esc(a.s)}</div></div></a>`;
+const card=a=>`<article class="ad">${heart(a)}<a class="ad-link" href="#ad-${a.id}"><div class="tile"><img src="img/p${String(a.img).padStart(2,"0")}.webp" alt="" loading="lazy"></div>
+<div class="info"><div class="price">${naira(a.price)}</div><div class="t">${esc(a.t)}</div><div class="loc">${pin}${esc(a.city)}, ${esc(a.s)}</div></div></a></article>`;
 
 function list(){const q=st.q.trim().toLowerCase();
  return ADS.filter(a=>a.s===st.state&&(!st.city||a.city===st.city)&&(!st.cat||(st.cat==="saved"?saved.has(a.id):a.cat===st.cat))&&(!q||a.t.toLowerCase().includes(q)||CATS[a.cat][0].toLowerCase().includes(q)))}
@@ -228,41 +244,21 @@ function list(){const q=st.q.trim().toLowerCase();
 function home(){
  if(!st.state){$("app").innerHTML="";return}
  $("app").innerHTML=`
- <section class="car" aria-roledescription="carousel" aria-label="Highlights">
-  <div class="track" id="track" tabindex="0">${SLIDES().map((d,i)=>`<${d.href?'a href="'+d.href+'"':'button data-cat="'+d.cat+'"'} class="slide" aria-label="Slide ${i+1} of 4: ${d.b}"><img src="img/p${d.img}.webp" alt=""><span class="txt"><span class="k">${d.k}</span><b>${d.b}</b><small>${d.s}</small><span class="cta">${d.c}</span></span></${d.href?'a':'button'}>`).join("")}</div>
-  <button class="arw l" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="arw r" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="dots" id="dots">${[0,1,2,3].map(i=>`<button aria-label="Go to slide ${i+1}"></button>`).join("")}</div>
+ <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy"><h1 id="hero-title">Find something worth picking up.</h1><p>Browse local listings and check the pickup details before you contact a seller.</p><a class="btn" href="#browse">Browse listings</a></div>
+  <div class="hero-photos"><img src="img/p02.webp" alt="L-shaped sofa" fetchpriority="high"><img src="img/p06.webp" alt="iPhone 12"><img src="img/p03.webp" alt="Ankara two-piece set"></div>
  </section>
+
  <div class="guides">
   <a class="guide g-buy" href="#guide-buy"><b>How to Buy</b><small>5 steps to buy safely</small><span class="go">Read guide →</span></a>
   <a class="guide g-sell" href="#guide-sell"><b>How to Sell</b><small>Get your first buyer fast</small><span class="go">Read guide →</span></a>
  </div>
- <div class="head"><h1 id="ttl"></h1><span class="count" id="cnt"></span></div>
+ <div class="head" id="browse" tabindex="-1"><h2 id="ttl"></h2><span class="count" id="cnt" role="status"></span></div>
  <div class="row" id="cityRow" aria-label="Filter by city"></div>
  <div class="cats" id="catRow" aria-label="Filter by category"></div>
  <div class="grid" id="grid"></div>
  <p class="sample">Sample ads and sellers for testing. None are real.</p>`;
- grid();initCar()}
-
-const SLIDES=()=>{const p=esc(st.state);return[
- {img:"01",cat:"car",k:"Trending now",b:"Cars in "+p,s:"Foreign used and Nigerian used, checked by you before you pay.",c:"See cars"},
- {img:"06",cat:"phone",k:"Fresh today",b:"Phones for every budget",s:"From budget Androids to UK-used iPhones near you.",c:"Shop phones"},
- {img:"11",cat:"property",k:"Move in soon",b:"Homes and shops to rent",s:"Self-contains, flats and shop spaces in "+p+".",c:"Find a place"},
- {img:"16",href:"#guide-buy",k:"Stay safe",b:"Buy safely in 5 steps",s:"Meet in public, check first, never pay in advance.",c:"Read the guide"}]};
-let carT;
-function initCar(){
- const t=$("track");if(!t)return;const n=t.children.length,dots=[...$("dots").children];let i=0,paused=false;
- const w=()=>t.children[0].offsetWidth+10,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const mark=()=>dots.forEach((d,k)=>d.setAttribute("aria-current",k===i));
- const go=k=>{i=(k+n)%n;if(i*w()>t.scrollWidth-t.clientWidth+5)i=0;t.scrollTo({left:i*w(),behavior:rm?"auto":"smooth"});mark()};
- t.addEventListener("scroll",()=>{const k=Math.min(n-1,Math.round(t.scrollLeft/w()));if(k!==i){i=k;mark()}},{passive:true});
- dots.forEach((d,k)=>d.onclick=()=>go(k));$("prev").onclick=()=>go(i-1);$("next").onclick=()=>go(i+1);
- t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(i+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(i-1)}});
- ["pointerenter","touchstart","focusin"].forEach(ev=>t.addEventListener(ev,()=>paused=true,{passive:true}));
- ["pointerleave","focusout"].forEach(ev=>t.addEventListener(ev,()=>paused=false));
- t.addEventListener("touchend",()=>setTimeout(()=>paused=false,5000),{passive:true});
- mark();clearInterval(carT);if(!rm)carT=setInterval(()=>{if(!document.body.contains(t))return clearInterval(carT);if(!paused&&!document.hidden)go(i+1)},4500)}
+ grid()}
 
 function grid(){
  if(!$("grid"))return;
@@ -275,34 +271,51 @@ function grid(){
   +Object.keys(CATS).map(c=>`<button class="cat" data-cat="${c}" aria-pressed="${st.cat===c}"><span><img src="img/p${String(CI[c]).padStart(2,"0")}.webp" alt=""></span>${CATS[c][0]}</button>`).join("")
   +`<button class="cat" data-cat="saved" aria-pressed="${st.cat==="saved"}"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Saved (${saved.size})</button>`;
  navOn();
- $("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty"><b>${st.cat==="saved"?"No saved ads here yet.":"No ads match here yet."}</b><br>${st.cat==="saved"?"Tap the heart on any ad to keep it for later.":"Try another city or clear your search."}</div>`}
+ $("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty"><b>${st.cat==="saved"?"No saved ads here yet.":`No ads match in ${esc(place)}.`}</b><p>${st.cat==="saved"?"Select the heart on any ad to keep it for later.":"Clear your filters to browse more listings."}</p><button class="btn alt" data-clear-filters>${st.cat==="saved"?"Back to ads":"Clear filters"}</button></div>`}
 
 function adPage(id){
- const a=ADS.find(x=>x.id===id);if(!a)return home();
+ const a=ADS.find(x=>x.id===id);
+ if(!a){home();toast("That listing is unavailable. Browse sample ads instead.");return;}
+ const demoId=`JAJI-DEMO-${String(a.id+1).padStart(3,"0")}`;
+ const pickup=a.pickup;
+ const pickupFacts=[["Pickup area",pickup?.area],["Inspection status",pickup?.inspection],["Availability",pickup?.availability]];
+ const knownFacts=pickupFacts.filter(([,value])=>typeof value==="string"&&value.trim());
+ const pickupDetails=knownFacts.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("");
  const more=ADS.filter(x=>x.s===a.s&&x.id!==a.id&&x.cat===a.cat).concat(ADS.filter(x=>x.s===a.s&&x.id!==a.id&&x.cat!==a.cat)).slice(0,4);
  $("app").innerHTML=`
  <button class="back" data-back>← Back to ads</button>
  <div class="detail">
   <div class="tile big">${heart(a)}<img src="img/p${String(a.img).padStart(2,"0")}.webp" alt="${esc(a.t)}"></div>
   <div style="display:grid;gap:12px">
-   <div class="box"><div class="price" style="font-size:26px">${naira(a.price)}</div><h1 style="font-size:22px;margin-top:4px">${esc(a.t)}</h1>
+   <div class="box"><h1 class="listing-title">${esc(a.t)}</h1><div class="price listing-price">${naira(a.price)}</div>
     <div class="meta"><span>${pin.replace("<svg",'<svg style="width:13px;height:13px;vertical-align:-1px"')} ${esc(a.city)}, ${esc(a.s)}</span><span>${CATS[a.cat][0]}</span><span>Posted ${a.ago} ${a.ago===1?a.unit.slice(0,-1):a.unit} ago</span></div>
+    <section class="pickup" aria-labelledby="pickup-title"><h2 id="pickup-title">Sample pickup details</h2>${pickupDetails?`<dl>${pickupDetails}</dl>`:""}${knownFacts.length<pickupFacts.length?'<p class="note">Some pickup details are unavailable.</p>':""}</section>
     <p style="margin:10px 0 0">${esc(DESC[a.cat])}</p></div>
-   <div class="box"><div class="seller"><div class="av">${esc(a.seller[0])}</div><div><b>${esc(a.seller)}</b><div class="note">On Jaji since ${a.since}</div></div></div>
+   <div class="box"><h2>Seller</h2><div class="seller" style="margin-top:8px"><div class="av" aria-hidden="true">${esc(a.seller[0])}</div><div><b>${esc(a.seller)}</b><div class="note">Sample seller</div></div></div>
     <div id="contact" style="margin-top:12px">
      <div class="safe"><b>Before you contact the seller</b><ul><li>Meet in a busy public place.</li><li>Check the item well before you pay.</li><li>Never send money in advance.</li></ul></div>
-     <button class="btn" id="show" style="margin-top:10px">Show contact</button>
+     <button class="btn" id="show" aria-expanded="false" aria-controls="contact-preview" style="margin-top:10px">Show contact</button>
+     <section class="contact-preview" id="contact-preview" aria-label="Demo contact" hidden style="margin-top:12px">
+      <p class="note">Demo contact. The call is simulated.</p><p class="demo-id">${demoId}</p>
+      <div class="btns"><button class="btn" id="call">Call seller</button><button class="btn alt" id="copy">Copy demo ID</button></div>
+      <p id="contact-status" class="contact-status" role="status"></p>
+     </section>
     </div></div>
   </div>
  </div>
  <div class="head" style="margin-top:26px"><h2>More in ${esc(a.s)}</h2></div>
  <div class="grid">${more.map(card).join("")}</div>`;
- $("show").onclick=()=>{
-  $("contact").innerHTML=`<div class="note" style="text-align:center">Call or message ${esc(a.seller)}</div><div class="phone">${a.ph}</div>
-   <div class="btns"><button class="btn" id="call">Call seller</button><button class="btn alt" id="copy">Copy number</button></div>
-   <p class="note" style="margin:8px 0 0">Sample number for testing. Say you saw the ad on Jaji.</p>`;
-  $("call").onclick=()=>toast("Test version: in the real app this would call "+a.seller+".");
-  $("copy").onclick=()=>{navigator.clipboard.writeText(a.ph.replace(/ /g,"")).then(()=>toast("Number copied"),()=>toast("Copy not allowed here. Number: "+a.ph))};
+ const show=$("show"), preview=$("contact-preview"), status=$("contact-status");
+ show.onclick=()=>{
+  preview.hidden=!preview.hidden;
+  show.setAttribute("aria-expanded",String(!preview.hidden));
+  show.textContent=preview.hidden?"Show contact":"Hide contact";
+  status.textContent="";
+ };
+ $("call").onclick=()=>{status.textContent="Simulation only. No call was placed.";};
+ $("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(demoId);status.textContent="Demo ID copied.";}
+  catch{status.textContent="Copy unavailable. Select the visible demo ID to copy it manually.";}
  };
  scrollTo(0,0)}
 
@@ -314,11 +327,10 @@ const GUIDES={
   ["Meet in a busy public place","Choose a mall, bank front or busy junction in daylight. Bring a friend if you can."],
   ["Check, then pay","Inspect and test the item before paying. Never send money in advance."]]],
  sell:["How to Sell on Jaji","Good ads sell faster. Here is how to get your first buyer.",[
-  ["Take clear photos","Use daylight and show the item from every side, including any marks."],
-  ["Write an honest title","Say what it is, the model and the condition, for example 'iPhone 12, 128GB, UK used'."],
-  ["Set a fair price","Look at similar ads in your state so your price makes sense to buyers."],
-  ["Answer buyers quickly","Keep your phone close. Fast replies turn questions into sales."],
-  ["Sell safely","Meet in public, let the buyer check the item, and only hand it over after you have the money."]]]};
+  ["Keep personal details private","Use a public meeting place and leave your home address out of the listing."],
+  ["Meet in public","Arrange a daylight meeting in a busy place and tell someone where you are going."],
+  ["Let the buyer inspect the item","Stay with the item while the buyer checks it."],
+  ["Confirm payment before handing it over","Check that the payment has arrived using your own bank app or account."]]]};
 function guidePage(k){
  const g=GUIDES[k];
  $("app").innerHTML=`<button class="back" data-back>← Back to ads</button><h1>${g[0]}</h1><p style="color:var(--mute);margin:8px 0 0;max-width:60ch">${g[1]}</p>
@@ -328,43 +340,67 @@ function guidePage(k){
 
 function route(){
  const h=location.hash.slice(1);
- if(h.startsWith("ad-"))adPage(+h.slice(3));
+ if(/^ad-\d+$/.test(h))adPage(Number(h.slice(3)));
  else if(h==="guide-buy"||h==="guide-sell")guidePage(h.slice(6));
- else home();
+ else if(h==="about"||h==="contact"){
+  $("app").innerHTML=h==="about"?`<article class="page-copy"><h1>About Jaji</h1><p>Jaji is a local classifieds prototype for Nigerian buyers and sellers. Check prices, pickup areas, and inspection details before deciding whether to contact a seller.</p><p>Listings and sellers are sample data. Calls are simulated.</p><a class="btn" href="#browse">Browse sample listings</a></article>`:`<article class="page-copy"><h1>Contact</h1><p>To try seller contact, open a sample listing and select <strong>Show contact</strong>. You can copy the demo ID or try a simulated call.</p><a class="btn" href="#browse">Find a sample listing</a></article>`;
+  scrollTo(0,0);
+ }else{
+  home();
+  if(h==="browse"&&$("browse")){$("browse").focus({preventScroll:true});$("browse").scrollIntoView();}
+ }
+ document.querySelectorAll(".site-links a").forEach(link=>{
+  const active=link.hash===`#${h||"home"}`||(link.hash==="#home"&&h==="browse")||(link.hash==="#guide-buy"&&h==="guide-sell");
+  if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+ });
  $("stateLbl").textContent=st.state?(st.city?st.city+", ":"")+st.state:"Pick state"}
 
 /* State sheet (EXP-001: ask before showing trending ads) */
-let pick={s:null,c:""},first=false;
-function openSheet(isFirst){first=isFirst;pick={s:st.state,c:st.city};$("sheetX").hidden=isFirst;$("sheet").hidden=false;drawSheet();setTimeout(()=>$("states").querySelector("button")?.focus(),30)}
-function closeSheet(){if(first)return;$("sheet").hidden=true}
+let pick={s:null,c:""},first=false,pickerTrigger;
+function openSheet(isFirst){first=isFirst;pickerTrigger=document.activeElement;pick={s:st.state,c:st.city};$("sheetX").hidden=isFirst;$("sheet").hidden=false;drawSheet();$("states").querySelector("[aria-pressed=true], button")?.focus()}
+function closeSheet(){if(first)return;$("sheet").hidden=true;pickerTrigger?.focus()}
 function drawSheet(){
  $("states").innerHTML=Object.keys(STATES).map(s=>`<button class="st" data-s="${esc(s)}" aria-pressed="${pick.s===s}">${esc(s)}</button>`).join("");
  $("cities").innerHTML=pick.s?`<b style="font-size:14px">City (optional)</b><div class="row" style="margin-top:6px">${["",...STATES[pick.s]].map(c=>`<button class="pill" data-c="${esc(c)}" aria-pressed="${pick.c===c}">${c?esc(c):"Whole state"}</button>`).join("")}</div>`:"";
  $("go").disabled=!pick.s;$("go").textContent=pick.s?"Show ads in "+(pick.c||pick.s):"Choose a state"}
-$("states").onclick=e=>{const b=e.target.closest("[data-s]");if(b){pick={s:b.dataset.s,c:""};drawSheet()}};
-$("cities").onclick=e=>{const b=e.target.closest("[data-c]");if(b){pick.c=b.dataset.c;drawSheet()}};
-$("go").onclick=()=>{st.state=pick.s;st.city=pick.c;st.cat="";store.set("jaji-state",st.state);store.set("jaji-city",st.city);first=false;$("sheet").hidden=true;
- if(location.hash&&location.hash!=="#home")location.hash="home";else route()};
+$("states").onclick=e=>{const b=e.target.closest("[data-s]");if(b){pick={s:b.dataset.s,c:""};drawSheet();$("states").querySelector("[aria-pressed=true]")?.focus()}};
+$("cities").onclick=e=>{const b=e.target.closest("[data-c]");if(b){pick.c=b.dataset.c;drawSheet();$("cities").querySelector("[aria-pressed=true]")?.focus()}};
+$("go").onclick=()=>{
+ const preserveListing=first&&/^#ad-\d+$/.test(location.hash);
+ st.state=pick.s;st.city=pick.c;st.cat="";st.q="";$("q").value="";
+ store.set("jaji-state",st.state);store.set("jaji-city",st.city);first=false;$("sheet").hidden=true;
+ if(preserveListing){route();$("app").focus({preventScroll:true});}
+ else if(location.hash==="#browse")route();else location.hash="browse";
+};
 $("sheetX").onclick=closeSheet;
 $("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+document.addEventListener("keydown",e=>{
+ if($("sheet").hidden)return;
+ if(e.key==="Escape"){closeSheet();return;}
+ if(e.key!=="Tab")return;
+ const controls=[...$("sheet").querySelectorAll("button:not([hidden]):not(:disabled)")];
+ if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1)?.focus();}
+ if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0]?.focus();}
+});
 $("stateBtn").onclick=()=>openSheet(!st.state);
 
 $("app").onclick=e=>{
+ if(e.target.closest("[data-clear-filters]")){st.city="";st.cat="";st.q="";$("q").value="";store.set("jaji-city","");route();$("browse")?.focus();return;}
  const h=e.target.closest("[data-save]");
  if(h){e.preventDefault();e.stopPropagation();const id=+h.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set("jaji-saved",[...saved].join(","));
   document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",saved.has(id)));toast(saved.has(id)?"Saved. Find it under ♥ Saved.":"Removed from saved");if(st.cat==="saved"||$("catRow"))grid();return}
  const c=e.target.closest("[data-city]"),k=e.target.closest("[data-cat]"),b=e.target.closest("[data-back]");
  if(c){st.city=c.dataset.city;store.set("jaji-city",st.city);grid();$("stateLbl").textContent=(st.city?st.city+", ":"")+st.state}
- if(k){st.cat=k.dataset.cat;grid();if(k.classList.contains("slide"))$("ttl").scrollIntoView({behavior:"smooth"})}
+ if(k){st.cat=k.dataset.cat;grid()}
  if(b){location.hash="home"}};
-$("q").oninput=e=>{st.q=e.target.value;if(location.hash.startsWith("#ad-")||location.hash.startsWith("#guide")){location.hash="home"}else grid()};
+$("q").oninput=e=>{st.q=e.target.value;if($("grid"))grid();else location.hash="home"};
 
 function navOn(){const h=location.hash.slice(1);$("nHome").classList.toggle("on",!h.startsWith("guide")&&!h.startsWith("ad-")&&st.cat!=="saved");$("nSaved").classList.toggle("on",st.cat==="saved"&&!h.startsWith("guide")&&!h.startsWith("ad-"));$("nSell").classList.toggle("on",h==="guide-sell")}
-$("nSaved").onclick=()=>{st.cat="saved";if(location.hash.slice(1).match(/^(ad-|guide)/))location.hash="home";else grid();scrollTo(0,0)};
+$("nSaved").onclick=()=>{st.cat="saved";if(!$("grid"))location.hash="home";else grid();scrollTo(0,0)};
 $("nLoc").onclick=()=>openSheet(!st.state);
 $("nHome").onclick=()=>{if(st.cat==="saved"){st.cat="";setTimeout(grid,0)}};
 window.addEventListener("hashchange",()=>{route();navOn()});
+document.querySelector(".skip-link").onclick=e=>{e.preventDefault();$("app").focus();};
 route();navOn();
 if(!st.state)openSheet(true);
 }
